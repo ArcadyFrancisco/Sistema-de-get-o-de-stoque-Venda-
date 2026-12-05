@@ -1,0 +1,5 @@
+Nome,CodigoBarras,Categoria,PrecoCompra,PrecoVenda,QuantidadeStock,StockMinimo
+Feijão 1kg,4001,Alimentação,600,900,50,10
+Sumo de Laranja 1L,4002,Bebidas,350,550,40,10
+Lixívia 1L,4003,Limpeza,300,500,20,5
+Fones de Ouvido,4004,Eletrónica,1500,2500,15,5
