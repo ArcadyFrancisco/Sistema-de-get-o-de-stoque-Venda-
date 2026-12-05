@@ -1,0 +1,35 @@
+<Window x:Class="SistemaVendas.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Asys-GestStoque 1.0 - Login"
+        Height="480" Width="380"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="{StaticResource CorFundo}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="60*"/>
+            <ColumnDefinition Width="71*"/>
+            <ColumnDefinition Width="249*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel VerticalAlignment="Center" Margin="40,0,40,0" Grid.ColumnSpan="3">
+            <Image Height="47" Width="56"/>
+
+            <TextBlock Text="Sistema de Gestão de Vendas" FontSize="18" FontWeight="Bold"
+                       HorizontalAlignment="Center" Margin="0,20,0,4"/>
+            <TextBlock Text="Inicie sessão para continuar" FontSize="12" Foreground="Gray"
+                       HorizontalAlignment="Center" Margin="0,0,0,24"/>
+
+            <TextBlock Text="Utilizador" FontSize="12" Foreground="#374151" Margin="0,0,0,4"/>
+            <TextBox x:Name="TxtUsername" Height="36" Padding="8" FontSize="14"/>
+
+            <TextBlock Text="Palavra-passe" FontSize="12" Foreground="#374151" Margin="0,16,0,4"/>
+            <PasswordBox x:Name="TxtPassword" Height="36" Padding="8" FontSize="14"/>
+            <Button Content="Entrar" Style="{StaticResource BotaoPrimario}" Height="40" Click="BtnEntrar_Click" Background="#FF131723"/>
+
+            <TextBlock x:Name="TxtErro" Foreground="Red" FontSize="12" Margin="0,10,0,0"
+                       TextWrapping="Wrap" Visibility="Collapsed"/>
+        </StackPanel>
+        <Image HorizontalAlignment="Left" Height="98" Margin="8,48,0,0" VerticalAlignment="Top" Width="103"  Source="/Views/imagem-sem-fundo.png" Grid.Column="2"/>
+    </Grid>
+</Window>

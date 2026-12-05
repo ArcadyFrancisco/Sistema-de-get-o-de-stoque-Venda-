@@ -1,0 +1,26 @@
+<Window x:Class="SistemaVendas.Views.FaturaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Fatura / Recibo" Height="720" Width="620"
+        WindowStartupLocation="CenterScreen"
+        Background="#E5E7EB">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" Margin="16" CornerRadius="4">
+            <FlowDocumentScrollViewer x:Name="VisualizadorFatura" Margin="8"
+                                      VerticalScrollBarVisibility="Auto"
+                                      IsToolBarVisible="False"/>
+        </Border>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="16,0,16,16">
+            <Button Content="Imprimir / Guardar como PDF" Style="{StaticResource BotaoPrimario}"
+                    Height="38" Padding="16,8" Click="BtnImprimir_Click" Margin="0,0,10,0" Background="#FF090D16"/>
+            <Button Content="Fechar" Height="38" Padding="16,8" Background="Transparent"
+                    BorderThickness="1" BorderBrush="#D1D5DB" Click="BtnFechar_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,102 @@
+<UserControl x:Class="SistemaVendas.Views.VendaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Nova Venda" FontSize="22" FontWeight="Bold" Margin="0,0,0,16"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="360"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Coluna esquerda: seleção de produtos -->
+            <Border Grid.Column="0" Background="White" CornerRadius="8" Padding="16">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBox x:Name="TxtPesquisa" Width="280" Height="34" Padding="8"
+                                 VerticalContentAlignment="Center"
+                                 TextChanged="TxtPesquisa_TextChanged"
+                                 Tag="Pesquisar produto por nome ou código..."/>
+                        <Button Content="📷 Câmara" Height="34" Margin="8,0,0,0" Padding="12,0"
+                                ToolTip="Ler código de barras com a câmara"
+                                Click="BtnCamara_Click"/>
+                    </StackPanel>
+
+                    <TextBlock x:Name="TxtLeitura" DockPanel.Dock="Top" Margin="0,0,0,10"
+                               FontWeight="SemiBold" TextWrapping="Wrap"
+                               Text="Leitor de código de barras pronto — passe o produto no leitor."
+                               Foreground="Gray"/>
+
+                    <DataGrid x:Name="GridProdutos" AutoGenerateColumns="False" IsReadOnly="True"
+                              CanUserAddRows="False" SelectionMode="Single"
+                              MouseDoubleClick="GridProdutos_MouseDoubleClick"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Código" Binding="{Binding CodigoBarras}" Width="90"/>
+                            <DataGridTextColumn Header="Produto" Binding="{Binding Nome}" Width="*"/>
+                            <DataGridTextColumn Header="Preço" Binding="{Binding PrecoVenda, StringFormat={}{0:N2} Kz}" Width="110"/>
+                            <DataGridTextColumn Header="Stock" Binding="{Binding QuantidadeStock}" Width="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+            <!-- Coluna direita: carrinho -->
+            <Border Grid.Column="2" Background="White" CornerRadius="8" Padding="16">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Carrinho" FontWeight="Bold" FontSize="15" Margin="0,0,0,12"/>
+
+                    <StackPanel DockPanel.Dock="Bottom">
+                        <Separator Margin="0,8,0,8"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="Cliente:" Width="70" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="CmbCliente" Width="220" Height="30" DisplayMemberPath="Nome"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="Pagamento:" Width="70" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="CmbPagamento" Width="220" Height="30" SelectedIndex="0">
+                                <ComboBoxItem Content="Dinheiro"/>
+                                <ComboBoxItem Content="Multicaixa"/>
+                                <ComboBoxItem Content="Transferência"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="Desconto (Kz):" Width="90" VerticalAlignment="Center"/>
+                            <TextBox x:Name="TxtDesconto" Width="120" Height="28" Text="0"
+                                     TextChanged="TxtDesconto_TextChanged"/>
+                        </StackPanel>
+
+                        <TextBlock x:Name="TxtTotal" Text="Total: 0,00 Kz" FontSize="20" FontWeight="Bold"
+                                   Foreground="#FF081020" Margin="0,10,0,10"/>
+
+                        <Button Content="Finalizar Venda" Style="{StaticResource BotaoPrimario}"
+                                Height="42" Click="BtnFinalizarVenda_Click" Background="#FF0D162B"/>
+
+                        <Button Content="Limpar Carrinho" Height="30" Margin="0,8,0,0"
+                                Background="Transparent" BorderThickness="1" BorderBrush="#D1D5DB"
+                                Click="BtnLimparCarrinho_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="GridCarrinho" AutoGenerateColumns="False" CanUserAddRows="False"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Produto" Binding="{Binding Produto.Nome}" Width="*" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Qtd" Binding="{Binding Quantidade}" Width="45"/>
+                            <DataGridTextColumn Header="Subtotal" Binding="{Binding Subtotal, StringFormat={}{0:N2}}" Width="80" IsReadOnly="True"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

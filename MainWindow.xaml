@@ -1,0 +1,40 @@
+<Window x:Class="SistemaVendas.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sistema de Gestão de Vendas" Height="680" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource CorFundo}">
+    <Grid>
+        <Grid.ColumnDefinitions> 
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Menu lateral -->
+        <Border Grid.Column="0" Background="{StaticResource CorPrimaria}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="0,0,0,20">
+                    <TextBlock Text="Gestão de Vendas" Foreground="White" FontSize="16"
+                               FontWeight="Bold" Margin="18,24,18,4"/>
+                    <TextBlock x:Name="TxtUtilizadorLogado" Foreground="#9CA3AF" FontSize="11" Margin="18,0,18,0"/>
+                    <Separator Margin="0,20,0,0" Opacity="0.2"/>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,0,0,20">
+                    <Separator Opacity="0.2" Margin="0,0,0,8"/>
+                    <Button Content="🚪  Terminar sessão" Style="{StaticResource BotaoMenu}" Click="BtnLogout_Click"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <Button x:Name="BtnMenuVenda" Content="🛒  Nova Venda" Style="{StaticResource BotaoMenu}" Click="BtnMenuVenda_Click"/>
+                    <Button x:Name="BtnMenuProdutos" Content="📦  Produtos" Style="{StaticResource BotaoMenu}" Click="BtnMenuProdutos_Click"/>
+                    <Button x:Name="BtnMenuClientes" Content="👤  Clientes" Style="{StaticResource BotaoMenu}" Click="BtnMenuClientes_Click"/>
+                    <Button x:Name="BtnMenuRelatorios" Content="📊  Relatórios" Style="{StaticResource BotaoMenu}" Click="BtnMenuRelatorios_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Área de conteúdo -->
+        <ContentControl x:Name="ConteudoPrincipal" Grid.Column="1" Margin="0"/>
+    </Grid>
+</Window>

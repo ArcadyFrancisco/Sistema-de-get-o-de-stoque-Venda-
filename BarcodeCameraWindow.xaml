@@ -1,0 +1,27 @@
+<Window x:Class="SistemaVendas.Views.BarcodeCameraWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ler código de barras"
+        Width="680" Height="540"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResizeWithGrip"
+        Closing="Window_Closing">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="12*" />
+            <RowDefinition Height="17*"/>
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Background="Black" CornerRadius="6" Grid.RowSpan="2">
+            <Image x:Name="imgCamara" Stretch="Uniform" />
+        </Border>
+
+        <DockPanel Grid.Row="2" Margin="0,10,0,0" LastChildFill="True">
+            <Button x:Name="btnCancelar" Content="Cancelar" Width="100" Padding="8,4"
+                    DockPanel.Dock="Right" Click="Cancelar_Click" />
+            <TextBlock x:Name="txtEstado" VerticalAlignment="Center"
+                       Text="A iniciar a câmara..." TextWrapping="Wrap" />
+        </DockPanel>
+    </Grid>
+</Window>
